@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import Icon from '@/components/Icons';
 import { adminClient } from '@/lib/supabase-admin';
+import Updater from './Updater';
 import { ToastProvider, Dots, clearCache, backStack } from './kit';
 import PinGate from './PinGate';
 import ErrorBoundary from './ErrorBoundary';
@@ -109,6 +110,6 @@ function Inner({ children }) {
         <div className="ad-side-f"><a href="/" target="_blank" rel="noopener">View website ↗</a><button onClick={async () => { await lockDevice(); clearCache(); location.reload(); }}><Icon n="logout" size={15} /> Log out</button></div></aside>
       <main className="ad-main" id="main"><ErrorBoundary key={path} screen>{children}</ErrorBoundary></main>
       <nav className="ad-tabs" aria-label="Main">{TABS.map(([h, t, ic]) => <Link key={h} href={h} className={active(path, h) || (h === '/manager/more' && !TABS.slice(0, 3).some(([x]) => active(path, x))) ? 'on' : ''}><AIcon n={ic} /><span>{h === '/manager/more' ? withCount(t, unread) : t}</span></Link>)}</nav>
-    </div></ToastProvider>);
+    </div><Updater /></ToastProvider>);
 }
 export function AIcon({ n }) { return <Icon n={n} size={20} />; }

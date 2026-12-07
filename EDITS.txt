@@ -317,3 +317,5 @@ BATCH: class level only on website + Classes page; tx tag alignment; repeating t
 - Website: workshop cards show date, venue, "Early bird offer till <date>" (no prices), then the Book now tag; detail price block re-laid out on one grid.
 
 - Children's classes: the parent's name is shown as "Myra (C/o Neha Joshi)" after the student's name in the Classes list, student windows, Planner, Home and refunds (lib/names.js withCo). The "parent ..." text and "Parent or guardian" labels are gone (forms say "Parent's name (C/o)").
+
+- Installed Manager app updates itself: each release carries its version (NEXT_PUBLIC_BUILD_ID = the Vercel commit id). The app checks /api/version when it is opened or brought back to the front and every 5 minutes; when a newer one is live it reloads (only when no window is open and nothing is being typed) and shows an "App updated" window. The service worker's name now carries the version, so it is replaced with every release too.

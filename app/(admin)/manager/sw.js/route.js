@@ -1,7 +1,7 @@
 // Service worker for the admin app. It only speeds up app images and icons. It never touches page loads, data or payments,
-// so it cannot cause a blank page. Old versions of itself (and their caches) are removed.
+// so it cannot cause a blank page. Old versions of itself (and their caches) are removed. Its name carries the app version, so every release replaces it.
 const SW = `
-const V = 'tbb-admin-v2';
+const V = 'tbb-admin-${process.env.NEXT_PUBLIC_BUILD_ID || 'v2'}';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {
